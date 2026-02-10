@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}Family Tree - {{ person.first_name }} {{ person.last_name }}{% endblock %}
+{% block content %}
+<style>
+.tree { display: flex; flex-direction: column; align-items: center; }
+.level { display: flex; justify-content: center; position: relative; margin: 40px 0; }
+.node { background: #fff; padding: 14px 18px; border-radius: 12px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.18); margin: 0 40px; position: relative; min-width: 180px; border-top: 6px solid #3498db; }
+.node.female { border-top-color: #e84393; }
+.node img { width: 75px; height: 75px; border-radius: 50%; margin-bottom: 8px; border: 2px solid #ccc; }
+.parents-line { width: 100%; height: 2px; background: #444; position: absolute; top: 100%; }
+.connector-down { height: 45px; width: 2px; background: #444; margin: 0 auto; }
+</style>
+
+<div class="tree">
+  {% if parents|length > 0 %}
+  <h5 class="text-muted">Parents</h5>
+  <div class="level">
+    {% for p in parents %}
+    <div class="node {% if p.gender == 'Female' %}female{% endif %}">
+      <div class="d-flex justify-content-between align-items-start">
+        <div class="me-2 text-start">
+          <img src="{{ photo_urls.get(p.person_id) or 'https://cdn-icons-png.flaticon.com/512/149/149071.png' }}">
+          <div><strong>{{ p.first_name }} {{ p.last_name }}</strong></div>
+          <small>{{ p.dob }}</small>
+        </div>
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">+</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{{ url_for('add_parentchild', role='parent', id=p.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Child</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('add_parentchild', role='child', id=p.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Parent</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('create_marriage', person_id=p.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Spouse</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    <div class="parents-line"></div>
+  </div>
+  <div class="connector-down"></div>
+  {% endif %}
+
+  <h5 class="text-muted">Person</h5>
+  <div class="node {% if person.gender == 'Female' %}female{% endif %}">
+    <div class="d-flex justify-content-between align-items-start">
+      <div class="me-2 text-start">
+        <img src="{{ photo_urls.get(person.person_id) or 'https://cdn-icons-png.flaticon.com/512/149/149071.png' }}">
+        <div><strong>{{ person.first_name }} {{ person.last_name }}</strong></div>
+        <small>{{ person.dob }}</small>
+      </div>
+      <div class="btn-group btn-group-sm">
+        <button class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">+</button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="{{ url_for('add_parentchild', role='parent', id=person.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Child</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('add_parentchild', role='child', id=person.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Parent</a></li>
+          <li><a class="dropdown-item" href="{{ url_for('create_marriage', person_id=person.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Spouse</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  {% if spouses|length > 0 %}
+  <div class="connector-down"></div>
+  <h5 class="text-muted">Spouse(s)</h5>
+  <div class="level">
+    {% for s in spouses %}
+    <div class="node {% if s.gender == 'Female' %}female{% endif %}">
+      <div class="d-flex justify-content-between align-items-start">
+        <div class="me-2 text-start">
+          <img src="{{ photo_urls.get(s.person_id) or 'https://cdn-icons-png.flaticon.com/512/149/149071.png' }}">
+          <div><strong>{{ s.first_name }} {{ s.last_name }}</strong></div>
+          <small>{{ s.dob }}</small>
+        </div>
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">+</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{{ url_for('add_parentchild', role='parent', id=s.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Child</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('add_parentchild', role='child', id=s.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Parent</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('create_marriage', person_id=s.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Spouse</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    <div class="parents-line"></div>
+  </div>
+  {% endif %}
+
+  {% if children|length > 0 %}
+  <div class="connector-down"></div>
+  <h5 class="text-muted">Children</h5>
+  <div class="level">
+    {% for c in children %}
+    <div class="node {% if c.gender == 'Female' %}female{% endif %}">
+      <div class="d-flex justify-content-between align-items-start">
+        <div class="me-2 text-start">
+          <img src="{{ photo_urls.get(c.person_id) or 'https://cdn-icons-png.flaticon.com/512/149/149071.png' }}">
+          <div><strong>{{ c.first_name }} {{ c.last_name }}</strong></div>
+          <small>{{ c.dob }}</small>
+        </div>
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-outline-success dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">+</button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="{{ url_for('add_parentchild', role='parent', id=c.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Child</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('add_parentchild', role='child', id=c.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Parent</a></li>
+            <li><a class="dropdown-item" href="{{ url_for('create_marriage', person_id=c.person_id, next=url_for('show_tree', id=person.person_id)) }}">Add Spouse</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    <div class="parents-line"></div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="mt-3">
+  <a href="{{ url_for('home') }}" class="btn btn-light">Back to Home</a>
+</div>
+{% endblock %}

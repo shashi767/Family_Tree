@@ -1,0 +1,28 @@
+/* Simple light theme overrides + helpers */
+:root {
+  --brand: #0d6efd;
+  --brand-2: #6f42c1;
+  --bg-soft: #f8f9fb;
+}
+
+body { background-color: var(--bg-soft); }
+
+.navbar { background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+
+.card { border: none; box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+.card .card-header { background: #fff; font-weight: 600; }
+
+.table thead th { background: #f1f3f5; }
+
+.form-control, .form-select { border-radius: .5rem; }
+
+.btn-pill { border-radius: 50rem; }
+
+/* Compact form labels */
+.form-label { font-weight: 600; color: #445; }
+
+/* Page titles */
+.page-title { font-weight: 700; color: #223; }
+
+/* Simple table filter helper */
+#tableFilter { max-width: 420px; }

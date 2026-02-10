@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Home - Family Tree{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="page-title m-0">People {% if active_filter=='children' %}<small class="text-muted">– Children</small>{% elif active_filter=='parents' %}<small class="text-muted">– Parents</small>{% endif %}</h2>
+  <a href="{{ url_for('add_person_full') }}" class="btn btn-primary btn-pill">Add Person</a>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <a class="btn btn-outline-primary {% if active_filter=='all' %}active{% endif %}" href="{{ url_for('home', filter='all') }}">All</a>
+  <a class="btn btn-outline-primary {% if active_filter=='children' %}active{% endif %}" href="{{ url_for('home', filter='children') }}">Children</a>
+  <a class="btn btn-outline-primary {% if active_filter=='parents' %}active{% endif %}" href="{{ url_for('home', filter='parents') }}">Parents</a>
+</div>
+
+<div class="row mb-3">
+  <div class="col-md-6">
+    <input id="tableFilter" type="text" class="form-control" placeholder="Search by name, gender, or occupation...">
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0" id="peopleTable">
+        <thead>
+          <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Gender</th>
+            <th>DOB</th>
+            <th>Occupation</th>
+            <th style="width: 160px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for person in people %}
+          <tr>
+            <td>{{ person.first_name }}</td>
+            <td>{{ person.last_name }}</td>
+            <td>{{ person.gender }}</td>
+            <td>{{ person.dob }}</td>
+            <td>{{ person.occupation }}</td>
+            <td>
+              <a class="btn btn-sm btn-outline-primary" href="{{ url_for('person_profile', person_id=person.person_id) }}">Profile</a>
+              <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('show_tree', id=person.person_id) }}">Tree</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const filterInput = document.getElementById('tableFilter');
+const table = document.getElementById('peopleTable');
+filterInput?.addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase();
+  [...table.tBodies[0].rows].forEach(row => {
+    const text = row.innerText.toLowerCase();
+    row.style.display = text.includes(q) ? '' : 'none';
+  });
+});
+</script>
+{% endblock %}

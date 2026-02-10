@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Add Event - Family Tree{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card">
+      <div class="card-header">Add Event</div>
+      <div class="card-body">
+        <form action="{{ url_for('add_event') }}" method="POST" class="row g-3">
+          <input type="hidden" name="next" value="{{ next_url or '' }}">
+          <div class="col-12">
+            <label class="form-label">Person</label>
+            <select name="person_id" class="form-select" required>
+              {% for person in people %}
+                <option value="{{ person.person_id }}">{{ person.first_name }} {{ person.last_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Event Name</label>
+            <input type="text" name="event_name" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Event Date</label>
+            <input type="date" name="event_date" class="form-control">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="3"></textarea>
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary btn-pill">Add Event</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

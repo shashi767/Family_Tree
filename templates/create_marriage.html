@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Create Marriage - Family Tree{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card">
+      <div class="card-header">Create Marriage</div>
+      <div class="card-body">
+        <form action="{{ url_for('create_marriage') }}" method="POST" class="row g-3">
+          <input type="hidden" name="next" value="{{ next_url or '' }}">
+          <div class="col-12">
+            <label class="form-label">Spouse 1</label>
+            <select name="spouse1_id" class="form-select" required>
+              {% for person in people %}
+                <option value="{{ person.person_id }}" {% if preselect_spouse1_id and preselect_spouse1_id==person.person_id %}selected{% endif %}>{{ person.first_name }} {{ person.last_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Spouse 2</label>
+            <select name="spouse2_id" class="form-select" required>
+              {% for person in people %}
+                <option value="{{ person.person_id }}">{{ person.first_name }} {{ person.last_name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Marriage Date</label>
+            <input type="date" name="marriage_date" class="form-control">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Place</label>
+            <input type="text" name="place" class="form-control">
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary btn-pill">Create Record</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

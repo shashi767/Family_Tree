@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Family Tree - {{ person.first_name }} {{ person.last_name }}{% endblock %}
+{% block content %}
+<style>
+.tree { display: flex; flex-direction: column; align-items: center; margin-top: 10px; }
+.level { display: flex; justify-content: center; position: relative; margin-bottom: 40px; }
+.node { background: white; padding: 10px 15px; border-radius: 10px; text-align: center; box-shadow: 0px 2px 8px rgba(0,0,0,0.15); margin: 0 40px; position: relative; min-width: 150px; border-top: 6px solid #3498db; }
+.node.female { border-top-color: #e84393; }
+.node img { width: 60px; height: 60px; border-radius: 50%; margin-bottom: 6px; border: 2px solid #bbb; }
+.parents-line { width: 100%; height: 2px; background: #555; position: absolute; top: 100%; }
+.connector { height: 30px; width: 2px; background: #555; margin: 0 auto; }
+</style>
+
+<h2 class="page-title text-center">Family Tree</h2>
+
+<div class="tree">
+  {% if parents %}
+  <div class="level">
+    {% for p in parents %}
+    <div class="node {% if p.gender=='Female' %}female{% endif %}">
+      <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+      <strong>{{ p.first_name }} {{ p.last_name }}</strong><br>
+      <small>{{ p.dob }}</small>
+    </div>
+    {% endfor %}
+    <div class="parents-line"></div>
+  </div>
+  <div class="connector"></div>
+  {% endif %}
+
+  <div class="level">
+    <div class="node {% if person.gender=='Female' %}female{% endif %}">
+      <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+      <strong>{{ person.first_name }} {{ person.last_name }}</strong><br>
+      <small>{{ person.dob }}</small>
+    </div>
+  </div>
+
+  {% if children %}
+  <div class="connector"></div>
+  <div class="level">
+    {% for c in children %}
+    <div class="node {% if c.gender=='Female' %}female{% endif %}">
+      <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+      <strong>{{ c.first_name }} {{ c.last_name }}</strong><br>
+      <small>{{ c.dob }}</small>
+    </div>
+    {% endfor %}
+    <div class="parents-line"></div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="mt-3">
+  <a href="{{ url_for('person_profile', person_id=person.person_id) }}" class="btn btn-light">Back to Profile</a>
+</div>
+{% endblock %}

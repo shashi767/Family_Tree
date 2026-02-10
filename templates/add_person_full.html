@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block title %}Add Person (Full) - Family Tree{% endblock %}
+{% block content %}
+<h2 class="page-title text-center mb-4">Add yourself to Database</h2>
+<form method="POST">
+  <input type="hidden" name="next" value="{{ next_url or '' }}">
+  <div class="card mb-3">
+    <div class="card-header">Person Info</div>
+    <div class="card-body row g-3">
+      <div class="col-md-6">
+        <label class="form-label">First Name</label>
+        <input type="text" name="first_name" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Last Name</label>
+        <input type="text" name="last_name" class="form-control" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Gender</label>
+        <select name="gender" class="form-select">
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Date of Birth</label>
+        <input type="date" name="dob" class="form-control" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Occupation</label>
+        <input type="text" name="occupation" class="form-control">
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Parents</div>
+    <div class="card-body">
+      <div id="parents-container" class="d-flex flex-wrap gap-2">
+        <select name="parent_id[]" class="form-select" style="max-width: 280px;">
+          <option value="">-- Select Parent --</option>
+          {% for p in people %}
+            <option value="{{ p.person_id }}">{{ p.first_name }} {{ p.last_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="addParent()">+ Add Parent</button>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Children</div>
+    <div class="card-body">
+      <div id="children-container" class="d-flex flex-wrap gap-2">
+        <select name="child_id[]" class="form-select" style="max-width: 280px;">
+          <option value="">-- Select Child --</option>
+          {% for p in people %}
+            <option value="{{ p.person_id }}">{{ p.first_name }} {{ p.last_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="addChild()">+ Add Child</button>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Spouses / Marriage</div>
+    <div class="card-body">
+      <div id="spouse-container" class="row g-2 align-items-end">
+        <div class="col-md-4">
+          <select name="spouse_id[]" class="form-select">
+            <option value="">-- Select Spouse --</option>
+            {% for p in people %}
+              <option value="{{ p.person_id }}">{{ p.first_name }} {{ p.last_name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Date</label>
+          <input type="date" name="marriage_date[]" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Place</label>
+          <input type="text" name="marriage_place[]" class="form-control" placeholder="Place">
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="addSpouse()">+ Add Marriage</button>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Events</div>
+    <div class="card-body">
+      <div id="events-container" class="row g-2 align-items-end">
+        <div class="col-md-4">
+          <input type="text" name="event_name[]" class="form-control" placeholder="Event Name">
+        </div>
+        <div class="col-md-4">
+          <input type="date" name="event_date[]" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <input type="text" name="event_desc[]" class="form-control" placeholder="Description">
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="addEvent()">+ Add Event</button>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-header">Media</div>
+    <div class="card-body">
+      <div id="media-container" class="row g-2 align-items-end">
+        <div class="col-md-4">
+          <input type="text" name="media_type[]" class="form-control" placeholder="Type (image/video)">
+        </div>
+        <div class="col-md-4">
+          <input type="text" name="media_path[]" class="form-control" placeholder="File Path / URL">
+        </div>
+        <div class="col-md-4">
+          <input type="date" name="media_date[]" class="form-control">
+        </div>
+      </div>
+      <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="addMedia()">+ Add Media</button>
+    </div>
+  </div>
+
+  <div class="text-end">
+    <button type="submit" class="btn btn-primary btn-lg btn-pill">Save All Data</button>
+  </div>
+</form>
+
+<script>
+function addParent(){
+  let c = document.getElementById('parents-container');
+  const select = c.children[0].cloneNode(true);
+  c.appendChild(select);
+}
+function addChild(){
+  let c = document.getElementById('children-container');
+  const select = c.children[0].cloneNode(true);
+  c.appendChild(select);
+}
+function addSpouse(){
+  let c = document.getElementById('spouse-container');
+  c.parentNode.appendChild(c.cloneNode(true));
+}
+function addEvent(){
+  let c = document.getElementById('events-container');
+  c.parentNode.appendChild(c.cloneNode(true));
+}
+function addMedia(){
+  let c = document.getElementById('media-container');
+  c.parentNode.appendChild(c.cloneNode(true));
+}
+</script>
+{% endblock %}
