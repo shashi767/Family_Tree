@@ -53,3 +53,5 @@ class Media(db.Model):
     media_path = db.Column(db.String(255))
     upload_date = db.Column(db.Date)
     is_profile = db.Column(db.Boolean, default=False)
+
+# Modification fot the github 
